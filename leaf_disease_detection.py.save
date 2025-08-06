@@ -1,0 +1,25 @@
+import cv2
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+from tensorflow.keras.preprocessing import image
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+import numpy as np
+
+train_data_dir = 'dataset/train'
+validation_data_dir = 'dataset/validation'
+test_image_path = 'dataset/test/image.jpg'  # Replace with your test image path
+
+img_width, img_height = 224, 224
+
+def preprocess_image(img_path):
+  img = cv2.imread(img_path)
+  img = cv2.resize(img, (img_width, img_height))
+  img = img.astype('float32') / 255.0  # Normalize pixel values
+  return img
+
+test_image = preprocess_image(test_image_path)
+test_image = np.expand_dims(test_image, axis=0)  # Add dimension for model input
+
+# (**Model building and training will be added in the next step)**
+
+# Make prediction on test image (replace 
